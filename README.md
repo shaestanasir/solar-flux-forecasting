@@ -2,13 +2,13 @@
 
 Reproducing and extending **SINet** (Wang et al., 2026), a deep learning model that forecasts the F10.7 solar radio flux 1 to 60 days ahead.
 
-![RMSE against forecast horizon](figures/CHANGE_ME.png)
+![RMSE against forecast horizon](figures/fig1_rmse_vs_horizon.png)
 
 ## The question
-SINet is a large TimesNet-type network (approx. 2.4 million parameters). It outperforms all other models, including ARIMA, LSTM, CNN, and TCN, in the paper. So I asked myself, what is the answer to...
+SINet is a large TimesNet-type network (approx. 2.4 million parameters). The paper says it outperforms ARIMA, LSTM, CNN and TCN models. So I asked myself, what is the answer to...
 1. Can the results of the paper be reproduced?
 2. Does SINet provide any significant advantages over much simpler models?
-3. If it works on newer data (2022 to October 2026), does it?
+3. If it works on newer data (2022 to October 2026)?
 
 ## What I did
 - **Reproduced** the authors' published results for F10.7, using their published models. My numbers match the paper at all four horizons (RMSE 3.88, 13.74, 15.09 and 16.32 sfu at 1, 27, 45 and 60 days).
@@ -51,7 +51,11 @@ Python · PyTorch · scikit-learn · pandas · NumPy · Matplotlib
 | Everything else | From the original SINet release (see `SINet_original_README.md`), with small fixes so it runs |
 
 ## How to run
-<!-- Paste the "how to run" steps from your old README here -->
+1. Install the packages:
+   pip install -r requirements.txt
+2. The SINet pretrained models are not included here because of size. Download them from the authors' Zenodo page (https://doi.org/10.5281/zenodo.20274899) and put them in a folder called `models`.
+3. Run everything (Windows):
+   run_all.bat
 
 ## Credits
 - **Original SINet model, code, pretrained models and test file:** Wang et al. (2026), *Daily predictions of F10.7 and F30 solar indices with deep learning*, arXiv:2604.10045. Code on Zenodo: https://doi.org/10.5281/zenodo.20274899 (CC BY 4.0).
