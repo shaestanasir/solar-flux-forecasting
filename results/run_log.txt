@@ -1,0 +1,119 @@
+
+[1] Loading the paper's SINet models ...
+    loaded horizons: [1, 27, 45, 60]
+
+[2] Loading data ...
+Row types: {'OBS': 25166, 'PRM': 178, 'INT': 60, 'PRD': 44}
+Spike days removed: 19 | biggest ones:
+2011-03-07    924.4
+2005-09-09    717.6
+2001-12-28    634.0
+2001-04-06    564.5
+2006-12-06    556.6
+Paper file has 0 empty days. Mean difference to my cleaned data: 1.13 sfu
+Data from 1957-10-01 to 2026-10-24 | missing days: 16 | min: 52.5 max: 370.9
+
+[3] Train: 1957-10-01 to 2003-11-16 | Validation: 2003-11-17 to 2008-12-31
+    scaler (train only): min = 52.5 max = 370.9
+    training windows: 16475 | validation windows: 1593
+
+[4] Ridge regression ...
+    horizon 1 -> best alpha 1
+    horizon 27 -> best alpha 0.1
+    horizon 45 -> best alpha 1
+    horizon 60 -> best alpha 0.001
+
+[5] Tuning the LSTM on the validation set ( 6 settings ) ...
+    {'hidden': 32, 'layers': 1, 'dropout': 0.2, 'lr': 0.001} -> val loss 0.001371 ( 32 epochs ) 354 s
+    {'hidden': 32, 'layers': 2, 'dropout': 0.2, 'lr': 0.001} -> val loss 0.00141 ( 26 epochs ) 597 s
+    {'hidden': 64, 'layers': 1, 'dropout': 0.2, 'lr': 0.001} -> val loss 0.001363 ( 24 epochs ) 786 s
+    {'hidden': 64, 'layers': 2, 'dropout': 0.2, 'lr': 0.001} -> val loss 0.001422 ( 20 epochs ) 1505 s
+    {'hidden': 128, 'layers': 1, 'dropout': 0.2, 'lr': 0.001} -> val loss 0.001406 ( 21 epochs ) 1741 s
+    {'hidden': 128, 'layers': 2, 'dropout': 0.2, 'lr': 0.001} -> val loss 0.001404 ( 23 epochs ) 2220 s
+    best setting: {'hidden': 64, 'layers': 1, 'dropout': 0.2, 'lr': 0.001}
+
+[6] Training the final LSTMs ( 3 seeds ) ...
+    seed 0 val loss 0.001363 ( 24 epochs )
+    seed 1 val loss 0.001371 ( 31 epochs )
+    seed 2 val loss 0.001391 ( 22 epochs )
+
+[7] Evaluation ...
+    test_2009_2021 horizon 1 : 4747 samples for every model
+    test_2009_2021 horizon 27 : 4747 samples for every model
+    test_2009_2021 horizon 45 : 4747 samples for every model
+    test_2009_2021 horizon 60 : 4747 samples for every model
+    extension_2022_now horizon 1 : 1564 samples for every model
+    extension_2022_now horizon 27 : 1563 samples for every model
+    extension_2022_now horizon 45 : 1563 samples for every model
+    extension_2022_now horizon 60 : 1563 samples for every model
+
+===== test_2009_2021 (all years together) =====
+ horizon             model    n    rmse  rmse_sd     mae  mae_sd    mape  mape_sd  skill_vs_persistence
+       1       persistence 4747  4.2609      NaN  2.5851     NaN  2.3704      NaN                0.0000
+       1    recurrence_27d 4747 15.3086      NaN  9.8715     NaN  9.1420      NaN               -2.5928
+       1    moving_avg_30d 4747 12.1234      NaN  7.7503     NaN  7.1713      NaN               -1.8453
+       1             ridge 4747  3.8189      NaN  2.3668     NaN  2.2109      NaN                0.1037
+       1             sinet 4747  3.8801      NaN  2.3794     NaN  2.2098      NaN                0.0894
+       1              lstm 4747  4.2594   0.3516  2.7646  0.3349  2.6245   0.3615                0.0004
+       1 hybrid_sinet_lstm 4747  3.9311   0.1024  2.4510  0.0999  2.2849   0.1018                0.0774
+      27       persistence 4747 15.3086      NaN  9.8715     NaN  9.1420      NaN                0.0000
+      27    recurrence_27d 4747 15.3086      NaN  9.8715     NaN  9.1420      NaN                0.0000
+      27    moving_avg_30d 4747 14.4472      NaN  9.4059     NaN  8.7709      NaN                0.0563
+      27             ridge 4747 13.5203      NaN  9.3349     NaN  9.0474      NaN                0.1168
+      27             sinet 4747 13.7411      NaN  8.7605     NaN  8.0594      NaN                0.1024
+      27              lstm 4747 13.8313   0.1316  9.0411  0.3006  8.4588   0.4184                0.0965
+      27 hybrid_sinet_lstm 4747 13.6566   0.0583  8.7838  0.1062  8.1301   0.1560                0.1079
+      45       persistence 4747 18.9438      NaN 12.1199     NaN 11.2800      NaN                0.0000
+      45    recurrence_27d 4747 16.9370      NaN 11.1555     NaN 10.4154      NaN                0.1059
+      45    moving_avg_30d 4747 15.6019      NaN 10.3655     NaN  9.7137      NaN                0.1764
+      45             ridge 4747 15.0557      NaN 10.6984     NaN 10.5279      NaN                0.2052
+      45             sinet 4747 15.0921      NaN  9.8211     NaN  9.0611      NaN                0.2033
+      45              lstm 4747 15.0262   0.1694  9.8863  0.2111  9.2218   0.2579                0.2068
+      45 hybrid_sinet_lstm 4747 14.9684   0.0446  9.7547  0.0716  9.0336   0.0938                0.2099
+      60       persistence 4747 18.6609      NaN 12.3459     NaN 11.4950      NaN                0.0000
+      60    recurrence_27d 4747 19.0811      NaN 12.6964     NaN 11.9319      NaN               -0.0225
+      60    moving_avg_30d 4747 16.8469      NaN 11.2081     NaN 10.5284      NaN                0.0972
+      60             ridge 4747 16.2925      NaN 11.6604     NaN 11.5128      NaN                0.1269
+      60             sinet 4747 16.3241      NaN 10.9160     NaN 10.2007      NaN                0.1252
+      60              lstm 4747 16.3126   0.1291 10.8875  0.0820 10.2308   0.0786                0.1258
+      60 hybrid_sinet_lstm 4747 16.1978   0.0696 10.7926  0.0649 10.0919   0.0673                0.1320
+
+===== extension_2022_now (all years together) =====
+ horizon             model    n    rmse  rmse_sd     mae  mae_sd    mape  mape_sd  skill_vs_persistence
+       1       persistence 1564  9.7828      NaN  6.7483     NaN  4.3279      NaN                0.0000
+       1    recurrence_27d 1564 28.0951      NaN 21.9185     NaN 14.4845      NaN               -1.8719
+       1    moving_avg_30d 1564 23.4032      NaN 18.3124     NaN 12.2643      NaN               -1.3923
+       1             ridge 1564  9.0486      NaN  6.0941     NaN  3.8936      NaN                0.0750
+       1             sinet 1564  9.0623      NaN  6.2476     NaN  4.0162      NaN                0.0736
+       1              lstm 1564  9.3418   0.2005  6.4502  0.2692  4.1550   0.1878                0.0451
+       1 hybrid_sinet_lstm 1564  9.0097   0.0249  6.1708  0.0882  3.9553   0.0585                0.0790
+      27       persistence 1563 28.5589      NaN 22.3249     NaN 14.5177      NaN                0.0000
+      27    recurrence_27d 1563 28.5589      NaN 22.3249     NaN 14.5177      NaN                0.0000
+      27    moving_avg_30d 1563 28.6663      NaN 22.3714     NaN 14.5374      NaN               -0.0038
+      27             ridge 1563 26.3350      NaN 20.3770     NaN 13.1330      NaN                0.0779
+      27             sinet 1563 27.3815      NaN 21.1057     NaN 13.4866      NaN                0.0412
+      27              lstm 1563 27.1798   0.7127 20.7921  0.3655 13.2447   0.4345                0.0483
+      27 hybrid_sinet_lstm 1563 27.0133   0.3215 20.7671  0.1738 13.2486   0.2154                0.0541
+      45       persistence 1563 38.1397      NaN 29.5336     NaN 19.3222      NaN                0.0000
+      45    recurrence_27d 1563 34.9039      NaN 26.5992     NaN 17.2709      NaN                0.0848
+      45    moving_avg_30d 1563 30.5171      NaN 24.0790     NaN 15.7355      NaN                0.1999
+      45             ridge 1563 30.1996      NaN 23.3832     NaN 15.0519      NaN                0.2082
+      45             sinet 1563 30.8369      NaN 23.9944     NaN 15.3516      NaN                0.1915
+      45              lstm 1563 30.2277   0.5119 23.2856  0.1163 14.8502   0.2787                0.2074
+      45 hybrid_sinet_lstm 1563 30.3266   0.2309 23.5114  0.0305 15.0124   0.1300                0.2049
+      60       persistence 1563 36.7075      NaN 28.4233     NaN 18.4889      NaN                0.0000
+      60    recurrence_27d 1563 38.5096      NaN 30.0814     NaN 19.5849      NaN               -0.0491
+      60    moving_avg_30d 1563 31.4587      NaN 24.9909     NaN 16.2633      NaN                0.1430
+      60             ridge 1563 31.1106      NaN 24.2185     NaN 15.5396      NaN                0.1525
+      60             sinet 1563 31.9041      NaN 25.1372     NaN 16.2397      NaN                0.1309
+      60              lstm 1563 31.7441   0.3068 24.7280  0.1045 15.7563   0.2346                0.1352
+      60 hybrid_sinet_lstm 1563 31.4527   0.0789 24.6886  0.0981 15.8509   0.1470                0.1432
+
+[8] Sanity check: SINet RMSE on 2009-2021 vs the authors' own script
+    horizon 1 : now 3.8801 | expected 3.8801 | OK
+    horizon 27 : now 13.7411 | expected 13.7411 | OK
+    horizon 45 : now 15.0921 | expected 15.0921 | OK
+    horizon 60 : now 16.3241 | expected 16.3241 | OK
+
+Done in 49.9 minutes.
+Tables are in 'results', LSTM models in 'my_models'.
